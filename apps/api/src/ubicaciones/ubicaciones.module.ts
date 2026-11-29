@@ -1,0 +1,12 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Ubicacion } from './ubicacion.entity';
+import { UbicacionesService } from './ubicaciones.service';
+import { UbicacionesController } from './ubicaciones.controller';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Ubicacion])],
+  providers: [UbicacionesService],
+  controllers: [UbicacionesController],
+})
+export class UbicacionesModule {}

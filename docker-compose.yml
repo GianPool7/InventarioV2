@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: almacen-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: almacen
+    ports:
+      - "3307:3306"
+    volumes:
+      - almacen-data:/var/lib/mysql
+    networks:
+      - almacen-net
+
+
+volumes:
+  almacen-data:
+
+networks:
+  almacen-net:
+    name: almacen-red
